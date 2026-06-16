@@ -6,7 +6,7 @@
 /*   By: tkartash <tkartash@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/14 14:56:36 by tkartash          #+#    #+#             */
-/*   Updated: 2026/06/15 13:14:09 by tkartash         ###   ########.fr       */
+/*   Updated: 2026/06/16 16:26:54 by tkartash         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,12 @@ char	*read_buffer(int fd, char *buffer_read)
 		}
 		buf[read_bytes] = '\0';
 		buffer_read = gnl_strjoin(buffer_read, buf);
+		if (!buffer_read)
+		{
+			free(buf);
+			free(buffer_read);
+			return (NULL);
+		}
 	}
 	free(buf);
 	return (buffer_read);

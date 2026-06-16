@@ -6,7 +6,7 @@
 /*   By: tkartash <tkartash@student.42berlin.de>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/14 14:56:43 by tkartash          #+#    #+#             */
-/*   Updated: 2026/06/15 12:59:16 by tkartash         ###   ########.fr       */
+/*   Updated: 2026/06/16 14:01:49 by tkartash         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,8 @@ char	*gnl_strjoin(char *s1, char *s2)
 	if (!s1)
 	{
 		s1 = (char *)malloc(1);
-		*s1 = '\0';
+		if (s1)
+			*s1 = '\0';
 	}
 	if (!s1 ||!s2)
 		return (NULL);
@@ -74,7 +75,10 @@ char	*gnl_strjoin(char *s1, char *s2)
 	len2 = ft_strlen(s2);
 	ptr = (char *)malloc(len1 + len2 + 1);
 	if (!ptr)
+	{
+		free(s1);
 		return (NULL);
+	}
 	ft_memcpy(ptr, s1, len1);
 	ft_memcpy(ptr + len1, s2, len2 + 1);
 	free(s1);
